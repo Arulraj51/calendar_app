@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Events</h2>
+<ul>
+  {% for e in events %}
+    <li>{{ e.title }} on {{ e.date }} at {{ e.time }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

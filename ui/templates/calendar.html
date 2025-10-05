@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Calendar - {{ month_name }} {{ year }}</h2>
+
+<!-- Add Event Form -->
+<div class="add-event-form">
+  <form method="POST" action="{{ url_for('add_event') }}">
+    <input type="text" name="title" placeholder="Event Title" required>
+    <input type="date" name="date" required>
+    <input type="time" name="time" required>
+    <button type="submit">Add Event</button>
+  </form>
+</div>
+
+<!-- List of Events -->
+<div class="event-list">
+  {% for e in events %}
+    <div class="event-list-item">{{ e.title }} - {{ e.date }} {{ e.time.strftime('%H:%M') }}</div>
+  {% endfor %}
+</div>
+<!-- Calendar Grid -->
+<h2>{{ month_name }} {{ year }}</h2>
+<table class="calendar">
+  <tr>
+    <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
+    <th>Thu</th><th>Fri</th><th>Sat</th>
+  </tr>
+  <tr>
+    {% for day in range(1, days_in_month + 1) %}
+      <td>
+        {{ day }}<br>
+        {% if day in events_by_day %}
+          {% for e in events_by_day[day] %}
+            <div class="event">{{ e.title }} {{ e.time.strftime('%H:%M') }}</div>
+          {% endfor %}
+        {% endif %}
+      </td>
+      {% if loop.index % 7 == 0 %}</tr><tr>{% endif %}
+    {% endfor %}
+  </tr>
+</table>
+
+{% endblock %}

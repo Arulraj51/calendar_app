@@ -1,0 +1,131 @@
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+h2 {
+  margin-top: 20px;
+  color: #444;
+}
+
+/* Add Event Form */
+.add-event-form form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.add-event-form input, .add-event-form button {
+  padding: 8px 12px;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.add-event-form input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.add-event-form button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-event-form button:hover {
+  background-color: #45a049;
+}
+
+/* Event List */
+.event-list {
+  margin-bottom: 30px;
+}
+
+.event-list-item {
+  display: block;                  /* separate line */
+  margin-bottom: 5px;
+  padding: 5px;
+  background-color: #e8f5e9;
+  border-left: 4px solid #4CAF50;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Calendar Grid */
+table.calendar {
+  border-collapse: collapse;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.calendar th, .calendar td {
+  border: 1px solid #ddd;
+  width: 14.28%; /* 7 days per week */
+  vertical-align: top;
+  padding: 5px;
+  min-height: 100px;
+}
+
+.calendar th {
+  background-color: #4CAF50;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+.day-number {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+/* Calendar Events - separate lines */
+.event {
+  display: block;           /* ensures each event is on its own line */
+  background-color: #4CAF50;
+  color: white;
+  padding: 3px 5px;
+  margin: 3px 0;            /* space between events */
+  border-radius: 4px;
+  font-size: 0.8em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hover Effect for Calendar Event */
+.event:hover {
+  background-color: #45a049;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  table.calendar th, table.calendar td {
+    font-size: 0.8em;
+    min-height: 80px;
+  }
+
+  .add-event-form form {
+    flex-direction: column;
+  }
+
+  .add-event-form input, .add-event-form button {
+    width: 100%;
+  }
+}
